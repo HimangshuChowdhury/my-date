@@ -2,12 +2,10 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Welcome to My World ❤️</title>
+    <title>My Little World ❤️</title>
 
     <style>
         * {
@@ -23,15 +21,14 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             overflow: hidden;
-            background: linear-gradient(135deg,
-                    #ff758c,
-                    #ff7eb3,
-                    #ff9a9e);
             color: white;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .18), transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, .15), transparent 25%),
+                linear-gradient(135deg, #ff5f7e, #ff7eb3, #ff9a9e);
         }
-
 
         /* =========================
    PAGES
@@ -40,73 +37,84 @@
         .page {
             position: fixed;
             inset: 0;
-
             width: 100%;
             height: 100vh;
 
             display: flex;
             justify-content: center;
             align-items: center;
-
             text-align: center;
 
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
 
-            transform: scale(0.9);
+            transform: scale(.92);
 
             transition:
-                opacity 0.6s ease,
-                transform 0.6s ease,
-                visibility 0.6s;
+                opacity .7s ease,
+                transform .7s ease,
+                visibility .7s;
         }
 
         .page.active {
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
-
             transform: scale(1);
         }
 
-
-        /* =========================
-   CONTAINER
-========================= */
-
         .container {
             width: 90%;
-            max-width: 700px;
+            max-width: 720px;
         }
-
 
         /* =========================
    TEXT
 ========================= */
 
         h1 {
-            font-size: 50px;
+            font-size: 55px;
             margin-bottom: 25px;
 
             text-shadow:
-                0 5px 20px rgba(0, 0, 0, 0.2);
+                0 5px 25px rgba(0, 0, 0, .25);
         }
 
         h2 {
-            font-size: 36px;
-            margin-bottom: 25px;
+            font-size: 38px;
+            margin-bottom: 20px;
 
             text-shadow:
-                0 5px 20px rgba(0, 0, 0, 0.2);
+                0 5px 20px rgba(0, 0, 0, .25);
         }
 
         p {
             font-size: 20px;
-            line-height: 1.6;
+            line-height: 1.7;
             margin-bottom: 25px;
         }
 
+        /* =========================
+   CARD
+========================= */
+
+        .card {
+            background: rgba(255, 255, 255, .16);
+
+            border:
+                1px solid rgba(255, 255, 255, .3);
+
+            padding: 40px 30px;
+
+            border-radius: 30px;
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, .2);
+        }
 
         /* =========================
    BUTTONS
@@ -115,7 +123,7 @@
         button {
             border: none;
 
-            padding: 15px 35px;
+            padding: 15px 34px;
 
             border-radius: 50px;
 
@@ -127,49 +135,36 @@
             margin: 10px;
 
             transition:
-                transform 0.2s ease,
-                box-shadow 0.2s ease;
+                transform .2s ease,
+                box-shadow .2s ease;
         }
 
         button:hover {
             transform: scale(1.08);
         }
 
-
-        /* =========================
-   GET IN
-========================= */
-
-        .get-in {
+        .get-in,
+        .continue {
             background: white;
-            color: #ff4f81;
+            color: #ff4778;
 
             box-shadow:
-                0 8px 25px rgba(0, 0, 0, 0.2);
+                0 10px 30px rgba(0, 0, 0, .22);
         }
-
-
-        /* =========================
-   YES
-========================= */
 
         .yes {
             background: #2ecc71;
             color: white;
 
             box-shadow:
-                0 8px 20px rgba(0, 0, 0, 0.2);
+                0 10px 25px rgba(0, 0, 0, .2);
         }
 
-
         /* =========================
-   NO
+   NO BUTTON
 ========================= */
 
         .no {
-            background: #e74c3c;
-            color: white;
-
             position: fixed;
 
             display: none;
@@ -178,103 +173,70 @@
 
             margin: 0;
 
-            touch-action: none;
+            background: #e74c3c;
+            color: white;
 
+            touch-action: none;
             user-select: none;
             -webkit-user-select: none;
 
             transition:
-                left 0.15s ease,
-                top 0.15s ease,
-                transform 0.15s ease;
+                left .15s ease,
+                top .15s ease,
+                transform .15s ease;
         }
-
 
         /* =========================
-   DATE BOX
+   TYPING
 ========================= */
 
-        .date-box {
-            width: 100%;
+        .typing-box {
+            font-size: 25px;
+            line-height: 1.9;
 
-            background:
-                rgba(255, 255, 255, 0.18);
+            min-height: 150px;
 
-            padding: 40px 30px;
-
-            border-radius: 30px;
-
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-
-            border:
-                1px solid rgba(255, 255, 255, 0.3);
-
-            box-shadow:
-                0 15px 50px rgba(0, 0, 0, 0.2);
+            white-space: pre-wrap;
+            word-spacing: 4px;
         }
 
+        .typing {
+            border-right: 3px solid white;
+            animation: blink .7s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                border-color: white;
+            }
+
+            51%,
+            100% {
+                border-color: transparent;
+            }
+        }
 
         /* =========================
-   INPUTS
+   GLOW
 ========================= */
 
-        input {
-            display: block;
-
-            width: 100%;
-
-            padding: 16px;
-
-            margin: 15px 0;
-
-            border: none;
-
-            border-radius: 15px;
-
-            font-size: 17px;
-
-            background: white;
-
-            color: #444;
-
-            outline: none;
+        .glow {
+            animation: glow 2s infinite alternate;
         }
 
-        input:focus {
-            box-shadow:
-                0 0 0 3px rgba(255, 255, 255, 0.4);
+        @keyframes glow {
+            from {
+                text-shadow:
+                    0 0 10px rgba(255, 255, 255, .4);
+            }
+
+            to {
+                text-shadow:
+                    0 0 35px rgba(255, 255, 255, .95);
+            }
         }
-
-
-        /* =========================
-   OK
-========================= */
-
-        .ok {
-            background: white;
-            color: #ff4f81;
-
-            margin-top: 15px;
-        }
-
-
-        /* =========================
-   FINAL MESSAGE
-========================= */
-
-        .final-message {
-            font-size: 26px;
-            line-height: 1.7;
-        }
-
-        .final-message strong {
-            font-size: 30px;
-
-            text-shadow:
-                0 3px 10px rgba(0, 0, 0, 0.2);
-        }
-
 
         /* =========================
    HEARTS
@@ -283,56 +245,325 @@
         .heart {
             position: fixed;
 
-            bottom: -60px;
+            bottom: -70px;
 
             pointer-events: none;
 
             z-index: 1;
 
             animation:
-                floatHeart 6s linear forwards;
+                floatHeart linear forwards;
         }
 
         @keyframes floatHeart {
-
             0% {
                 transform:
-                    translateY(0) rotate(0deg);
+                    translateY(0) rotate(0deg) scale(.8);
 
+                opacity: 0;
+            }
+
+            15% {
                 opacity: 1;
             }
 
             100% {
                 transform:
-                    translateY(-110vh) rotate(360deg);
+                    translateY(-115vh) rotate(360deg) scale(1.2);
 
                 opacity: 0;
             }
         }
 
-
         /* =========================
-   GLOW
+   FULL CALENDAR
 ========================= */
 
-        .glow {
+        .calendar {
+            width: 100%;
+            max-width: 500px;
+
+            margin: 20px auto;
+
+            background:
+                rgba(255, 255, 255, .18);
+
+            border:
+                1px solid rgba(255, 255, 255, .3);
+
+            border-radius: 22px;
+
+            padding: 20px;
+
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .calendar-header {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 20px;
+        }
+
+        .calendar-header h3 {
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .calendar-nav {
+            width: 42px;
+            height: 42px;
+
+            padding: 0;
+            margin: 0;
+
+            border-radius: 50%;
+
+            background: white;
+            color: #ff4778;
+
+            font-size: 30px;
+            line-height: 30px;
+        }
+
+        .weekdays {
+            display: grid;
+
+            grid-template-columns:
+                repeat(7, 1fr);
+
+            gap: 6px;
+
+            margin-bottom: 8px;
+        }
+
+        .weekdays div {
+            font-size: 13px;
+            font-weight: bold;
+
+            padding: 8px 0;
+        }
+
+        .calendar-days {
+            display: grid;
+
+            grid-template-columns:
+                repeat(7, 1fr);
+
+            gap: 6px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1 / 1;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            transition:
+                transform .2s,
+                background .2s;
+        }
+
+        .calendar-day:hover {
+            background:
+                rgba(255, 255, 255, .35);
+
+            transform: scale(1.1);
+        }
+
+        .calendar-day.disabled {
+            opacity: .25;
+            cursor: not-allowed;
+        }
+
+        .calendar-day.today {
+            border: 2px solid white;
+        }
+
+        .calendar-day.selected {
+            background: white;
+            color: #ff4778;
+
+            font-weight: bold;
+
+            box-shadow:
+                0 5px 15px rgba(0, 0, 0, .2);
+        }
+
+        /* =========================
+   TIME
+========================= */
+
+        .time-title {
+            margin-top: 25px;
+        }
+
+        .time-select {
+            width: 100%;
+
+            max-width: 300px;
+
+            margin: 20px auto;
+
+            display: block;
+
+            padding: 16px;
+
+            border: none;
+
+            border-radius: 15px;
+
+            font-size: 18px;
+
+            background: white;
+            color: #444;
+
+            outline: none;
+        }
+
+        /* =========================
+   FINAL
+========================= */
+
+        .final-title {
+            font-size: 50px;
+        }
+
+        .final-message {
+            font-size: 24px;
+            line-height: 1.8;
+        }
+
+        .final-message strong {
+            font-size: 28px;
+        }
+
+        /* =========================
+   COUNTDOWN
+========================= */
+
+        .countdown {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 10px;
+
+            margin-top: 20px;
+        }
+
+        .time-box {
+            background:
+                rgba(255, 255, 255, .18);
+
+            border-radius: 18px;
+
+            padding: 15px 5px;
+
+            border:
+                1px solid rgba(255, 255, 255, .25);
+        }
+
+        .time-number {
+            display: block;
+
+            font-size: 28px;
+
+            font-weight: bold;
+        }
+
+        .time-label {
+            font-size: 12px;
+        }
+
+        /* =========================
+   MUSIC
+========================= */
+
+        .music-button {
+            position: fixed;
+
+            top: 18px;
+            right: 18px;
+
+            z-index: 10000;
+
+            margin: 0;
+
+            padding: 11px 17px;
+
+            font-size: 14px;
+
+            background:
+                rgba(255, 255, 255, .2);
+
+            color: white;
+
+            border:
+                1px solid rgba(255, 255, 255, .35);
+
+            backdrop-filter: blur(10px);
+        }
+
+        /* =========================
+   SPARKLE
+========================= */
+
+        .sparkle {
+            position: fixed;
+
+            pointer-events: none;
+
+            z-index: 9998;
+
             animation:
-                glowAnimation 2s infinite alternate;
+                sparkle .8s ease-out forwards;
         }
 
-        @keyframes glowAnimation {
-
-            from {
-                text-shadow:
-                    0 0 10px rgba(255, 255, 255, 0.4);
+        @keyframes sparkle {
+            0% {
+                transform: scale(0);
+                opacity: 1;
             }
 
-            to {
-                text-shadow:
-                    0 0 30px rgba(255, 255, 255, 0.9);
+            100% {
+                transform:
+                    translate(var(--x), var(--y)) scale(1.5);
+
+                opacity: 0;
             }
         }
 
+        /* =========================
+   CONFETTI
+========================= */
+
+        #confettiCanvas {
+            position: fixed;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            pointer-events: none;
+
+            z-index: 9997;
+
+            display: none;
+        }
 
         /* =========================
    MOBILE
@@ -352,55 +583,125 @@
                 font-size: 17px;
             }
 
-            button {
-                padding: 14px 28px;
-                font-size: 16px;
-            }
-
-            .date-box {
-                padding: 30px 20px;
+            .card {
+                padding: 28px 18px;
                 border-radius: 25px;
             }
 
+            .typing-box {
+                font-size: 20px;
+                line-height: 1.8;
+            }
+
+            .calendar {
+                padding: 14px;
+                max-width: 360px;
+            }
+
+            .calendar-header h3 {
+                font-size: 18px;
+            }
+
+            .calendar-day {
+                font-size: 13px;
+            }
+
+            .weekdays div {
+                font-size: 10px;
+            }
+
+            .calendar-days,
+            .weekdays {
+                gap: 4px;
+            }
+
+            .final-title {
+                font-size: 36px;
+            }
+
             .final-message {
-                font-size: 21px;
+                font-size: 19px;
             }
 
             .final-message strong {
-                font-size: 24px;
+                font-size: 23px;
+            }
+
+            .countdown {
+                gap: 5px;
+            }
+
+            .time-box {
+                padding: 12px 3px;
+            }
+
+            .time-number {
+                font-size: 22px;
+            }
+
+            .time-label {
+                font-size: 9px;
+            }
+
+            .music-button {
+                top: 10px;
+                right: 10px;
+
+                padding:
+                    9px 13px;
+
+                font-size: 12px;
             }
         }
 
-
         /* =========================
-   SMALL PHONES
+   SMALL PHONE
 ========================= */
 
         @media (max-width: 380px) {
 
             h1 {
-                font-size: 32px;
+                font-size: 31px;
             }
 
             h2 {
-                font-size: 24px;
+                font-size: 23px;
             }
 
             .container {
-                width: 92%;
+                width: 93%;
+            }
+
+            button {
+                padding:
+                    13px 24px;
+
+                font-size: 15px;
+            }
+
+            .calendar {
+                padding: 10px;
+            }
+
+            .calendar-day {
+                font-size: 12px;
             }
         }
     </style>
-
 </head>
-
 
 <body>
 
+    <!-- MUSIC BUTTON -->
 
-    <!-- =================================
+    <button id="musicButton" class="music-button" onclick="toggleMusic()">
+        🎵 Music
+    </button>
+
+
+    <!-- =========================
      PAGE 1
-================================= -->
+========================= -->
 
     <section id="page1" class="page active">
 
@@ -411,11 +712,11 @@
             </h1>
 
             <p>
-                There is something special
-                I want to ask you...
+                I made something special
+                just for you...
             </p>
 
-            <button class="get-in" onclick="showPage(2)">
+            <button class="get-in" onclick="startStory()">
                 Get In ❤️
             </button>
 
@@ -424,65 +725,57 @@
     </section>
 
 
-
-    <!-- =================================
+    <!-- =========================
      PAGE 2
-================================= -->
+========================= -->
 
     <section id="page2" class="page">
 
         <div class="container">
 
-            <h2>
-                ❤️ Will you go for a date with me?
-            </h2>
+            <div class="card">
 
-            <p>
-                Think carefully... 😌
-            </p>
+                <div id="typingMessage" class="typing-box typing"></div>
 
-            <button class="yes" onclick="showPage(3)">
-                YES ❤️
-            </button>
+            </div>
 
         </div>
 
     </section>
 
 
-    <!-- NO BUTTON -->
-
-    <button id="noButton" class="no">
-        NO 😜
-    </button>
-
-
-
-    <!-- =================================
+    <!-- =========================
      PAGE 3
-================================= -->
+========================= -->
 
     <section id="page3" class="page">
 
         <div class="container">
 
-            <div class="date-box">
+            <div class="card">
+
+                <h1>
+                    ❤️
+                </h1>
 
                 <h2>
-                    📅 Choose Our Date
+                    You Are Special
                 </h2>
 
                 <p>
-                    Pick a date and time
-                    for our meeting ❤️
+                    Some people enter our life
+                    unexpectedly...
                 </p>
 
-                <input type="date" id="dateInput">
+                <p>
+                    And somehow,
+                    they become one of the
+                    most special people
+                    in our world. ❤️
+                </p>
 
-                <input type="time" id="timeInput">
-
-                <button class="ok" onclick="confirmDate()">
-                    OK ❤️
+                <button class="continue" onclick="goToPage(4)">
+                    Continue ❤️
                 </button>
 
             </div>
@@ -492,19 +785,233 @@
     </section>
 
 
-
-    <!-- =================================
+    <!-- =========================
      PAGE 4
-================================= -->
+========================= -->
 
     <section id="page4" class="page">
 
         <div class="container">
 
-            <div class="date-box">
+            <div class="card">
 
                 <h1>
-                    Thank You ❤️
+                    🥹
+                </h1>
+
+                <h2>
+                    Before I Ask You...
+                </h2>
+
+                <p>
+                    Promise you won't laugh
+                    at me? 😅
+                </p>
+
+                <p>
+                    Because I've been thinking
+                    about this for a while... ❤️
+                </p>
+
+                <button class="continue" onclick="goToPage(5)">
+                    Okay... Ask Me ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     PAGE 5
+========================= -->
+
+    <section id="page5" class="page">
+
+        <div class="container">
+
+            <h1>
+                💕
+            </h1>
+
+            <h2>
+                Will you go for a date with me?
+            </h2>
+
+            <p>
+                I promise it will be special... 🥹❤️
+            </p>
+
+            <button id="yesButton" class="yes" onclick="sayYes()">
+                YES ❤️
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- NO -->
+
+    <button id="noButton" class="no">
+        NO 😜
+    </button>
+
+
+    <!-- =========================
+     PAGE 6
+========================= -->
+
+    <section id="page6" class="page">
+
+        <div class="container">
+
+            <div class="card">
+
+                <h1 class="glow">
+                    😳❤️
+                </h1>
+
+                <h2>
+                    Wait... You Said YES?!
+                </h2>
+
+                <p>
+                    I actually wasn't expecting
+                    you to say yes this quickly. 😂
+                </p>
+
+                <p>
+                    You just made my day. ❤️
+                </p>
+
+                <button class="continue" onclick="goToPage(7)">
+                    Let's Plan It ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     PAGE 7 - CALENDAR
+========================= -->
+
+    <section id="page7" class="page">
+
+        <div class="container">
+
+            <div class="card">
+
+                <h2>
+                    📅 Choose Our Date
+                </h2>
+
+                <p>
+                    When should our little
+                    adventure begin? ❤️
+                </p>
+
+                <div class="calendar">
+
+                    <div class="calendar-header">
+
+                        <button type="button" class="calendar-nav" onclick="previousMonth()">
+                            ‹
+                        </button>
+
+                        <h3 id="calendarMonth">
+                            August 2026
+                        </h3>
+
+                        <button type="button" class="calendar-nav" onclick="nextMonth()">
+                            ›
+                        </button>
+
+                    </div>
+
+
+                    <div class="weekdays">
+
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+
+                    </div>
+
+
+                    <div id="calendarDays" class="calendar-days"></div>
+
+                </div>
+
+
+                <input type="hidden" id="dateInput">
+
+
+                <button class="continue" onclick="chooseDate()">
+                    This Day ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     PAGE 8 - TIME
+========================= -->
+
+    <section id="page8" class="page">
+
+        <div class="container">
+
+            <div class="card">
+
+                <h2>
+                    ⏰ Choose the Time
+                </h2>
+
+                <p>
+                    And what time should I
+                    come to meet you? ❤️
+                </p>
+
+                <input type="time" id="timeInput" class="time-select">
+
+                <button class="continue" onclick="chooseTime()">
+                    Perfect ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     PAGE 9
+========================= -->
+
+    <section id="page9" class="page">
+
+        <div class="container">
+
+            <div class="card">
+
+                <h1 class="final-title glow">
+                    It's a Date! ❤️
                 </h1>
 
                 <p class="final-message">
@@ -512,8 +1019,7 @@
                     Thank you for not rejecting
                     my approach. 🥹❤️
 
-                    <br>
-                    <br>
+                    <br><br>
 
                     We will meet on
 
@@ -529,13 +1035,104 @@
                     <strong id="selectedTime">
                     </strong>
 
-                    ❤️
-
                 </p>
 
-                <p>
-                    I'm really looking forward
-                    to it! 🥰
+                <button class="continue" onclick="goToPage(10)">
+                    One More Thing ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     PAGE 10
+========================= -->
+
+    <section id="page10" class="page">
+
+        <div class="container">
+
+            <div class="card">
+
+                <h1 class="glow">
+                    ❤️
+                </h1>
+
+                <h2>
+                    Until We Meet...
+                </h2>
+
+                <div class="countdown">
+
+                    <div class="time-box">
+
+                        <span id="days" class="time-number">
+                            00
+                        </span>
+
+                        <span class="time-label">
+                            DAYS
+                        </span>
+
+                    </div>
+
+
+                    <div class="time-box">
+
+                        <span id="hours" class="time-number">
+                            00
+                        </span>
+
+                        <span class="time-label">
+                            HOURS
+                        </span>
+
+                    </div>
+
+
+                    <div class="time-box">
+
+                        <span id="minutes" class="time-number">
+                            00
+                        </span>
+
+                        <span class="time-label">
+                            MINUTES
+                        </span>
+
+                    </div>
+
+
+                    <div class="time-box">
+
+                        <span id="seconds" class="time-number">
+                            00
+                        </span>
+
+                        <span class="time-label">
+                            SECONDS
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <p style="margin-top:30px;">
+
+                    I can't wait to see you. 🥰
+
+                    <br>
+
+                    Until then...
+
+                    <br>
+
+                    Keep smiling. ❤️
+
                 </p>
 
             </div>
@@ -545,95 +1142,536 @@
     </section>
 
 
+    <canvas id="confettiCanvas"></canvas>
+
 
     <script>
 
-
-        /* =================================
-           NO BUTTON
-        ================================= */
+        /* =========================
+           VARIABLES
+        ========================= */
 
         const noButton =
-            document.getElementById("noButton");
+            document.getElementById(
+                "noButton"
+            );
+
+        const yesButton =
+            document.getElementById(
+                "yesButton"
+            );
+
+        const dateInput =
+            document.getElementById(
+                "dateInput"
+            );
+
+        const timeInput =
+            document.getElementById(
+                "timeInput"
+            );
+
+        let noEscapeCount = 0;
+
+        let selectedCalendarDate = null;
+
+        let countdownTarget = null;
+
+        let countdownInterval = null;
+
+        let musicPlaying = false;
+
+        let audioContext = null;
+
+        let musicTimer = null;
 
 
-        /* =================================
-           PAGE SWITCH
-        ================================= */
+        /* =========================
+           CALENDAR
+        ========================= */
 
-        function showPage(pageNumber) {
+        let calendarDate = new Date();
 
-            document
-                .querySelectorAll(".page")
-                .forEach(function (page) {
+        const monthNames = [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+        ];
 
-                    page.classList.remove("active");
 
-                });
+        function renderCalendar() {
+
+            const calendarDays =
+                document.getElementById(
+                    "calendarDays"
+                );
+
+            const calendarMonth =
+                document.getElementById(
+                    "calendarMonth"
+                );
+
+            if (
+                !calendarDays ||
+                !calendarMonth
+            ) {
+                return;
+            }
+
+            calendarDays.innerHTML = "";
 
 
-            document
-                .getElementById(
-                    "page" + pageNumber
-                )
-                .classList.add("active");
+            const year =
+                calendarDate.getFullYear();
+
+            const month =
+                calendarDate.getMonth();
 
 
-            /*
-             * NO BUTTON ONLY EXISTS
-             * ON PAGE 2
-             */
+            calendarMonth.innerText =
+                monthNames[month] +
+                " " +
+                year;
 
-            if (pageNumber === 2) {
 
-                noButton.style.display = "block";
+            const firstDay =
+                new Date(
+                    year,
+                    month,
+                    1
+                ).getDay();
 
-                setTimeout(function () {
 
-                    positionNoButton();
+            const daysInMonth =
+                new Date(
+                    year,
+                    month + 1,
+                    0
+                ).getDate();
 
-                }, 100);
 
-            } else {
+            const today =
+                new Date();
 
-                noButton.style.display = "none";
+            today.setHours(
+                0,
+                0,
+                0,
+                0
+            );
+
+
+            for (
+                let i = 0;
+                i < firstDay;
+                i++
+            ) {
+
+                const empty =
+                    document.createElement(
+                        "div"
+                    );
+
+                calendarDays.appendChild(
+                    empty
+                );
+
+            }
+
+
+            for (
+                let day = 1;
+                day <= daysInMonth;
+                day++
+            ) {
+
+                const dayButton =
+                    document.createElement(
+                        "div"
+                    );
+
+                dayButton.className =
+                    "calendar-day";
+
+                dayButton.innerText =
+                    day;
+
+
+                const thisDate =
+                    new Date(
+                        year,
+                        month,
+                        day
+                    );
+
+                thisDate.setHours(
+                    0,
+                    0,
+                    0,
+                    0
+                );
+
+
+                if (
+                    thisDate < today
+                ) {
+
+                    dayButton.classList.add(
+                        "disabled"
+                    );
+
+                } else {
+
+                    dayButton.addEventListener(
+                        "click",
+                        function () {
+
+                            selectCalendarDate(
+                                year,
+                                month,
+                                day
+                            );
+
+                        }
+                    );
+
+                }
+
+
+                if (
+                    thisDate.getTime() ===
+                    today.getTime()
+                ) {
+
+                    dayButton.classList.add(
+                        "today"
+                    );
+
+                }
+
+
+                if (
+                    selectedCalendarDate &&
+                    thisDate.getTime() ===
+                    selectedCalendarDate.getTime()
+                ) {
+
+                    dayButton.classList.add(
+                        "selected"
+                    );
+
+                }
+
+
+                calendarDays.appendChild(
+                    dayButton
+                );
 
             }
 
         }
 
 
-        /* =================================
-           INITIAL POSITION
-        ================================= */
+        function previousMonth() {
+
+            const today =
+                new Date();
+
+            today.setDate(1);
+
+            const currentMonth =
+                new Date(
+                    calendarDate.getFullYear(),
+                    calendarDate.getMonth(),
+                    1
+                );
+
+
+            if (
+                currentMonth <= today
+            ) {
+
+                return;
+
+            }
+
+
+            calendarDate.setMonth(
+                calendarDate.getMonth() - 1
+            );
+
+            renderCalendar();
+
+        }
+
+
+        function nextMonth() {
+
+            calendarDate.setMonth(
+                calendarDate.getMonth() + 1
+            );
+
+            renderCalendar();
+
+        }
+
+
+        function selectCalendarDate(
+            year,
+            month,
+            day
+        ) {
+
+            selectedCalendarDate =
+                new Date(
+                    year,
+                    month,
+                    day
+                );
+
+            selectedCalendarDate.setHours(
+                0,
+                0,
+                0,
+                0
+            );
+
+
+            const monthString =
+                String(
+                    month + 1
+                ).padStart(
+                    2,
+                    "0"
+                );
+
+            const dayString =
+                String(day)
+                    .padStart(
+                        2,
+                        "0"
+                    );
+
+
+            dateInput.value =
+                year +
+                "-" +
+                monthString +
+                "-" +
+                dayString;
+
+
+            renderCalendar();
+
+        }
+
+
+        /* =========================
+           PAGE NAVIGATION
+        ========================= */
+
+        function goToPage(number) {
+
+            document
+                .querySelectorAll(".page")
+                .forEach(
+                    function (page) {
+
+                        page.classList.remove(
+                            "active"
+                        );
+
+                    }
+                );
+
+
+            document
+                .getElementById(
+                    "page" + number
+                )
+                .classList.add(
+                    "active"
+                );
+
+
+            if (number === 5) {
+
+                showNoButton();
+
+                setTimeout(
+                    positionNoButton,
+                    150
+                );
+
+            } else {
+
+                hideNoButton();
+
+            }
+
+
+            if (number === 7) {
+
+                renderCalendar();
+
+            }
+
+
+            if (number === 10) {
+
+                startCountdown();
+
+            }
+
+        }
+
+
+        /* =========================
+           START
+        ========================= */
+
+        function startStory() {
+
+            hideNoButton();
+
+            goToPage(2);
+
+
+            const message =
+                "Before you enter my world... ❤️\n\n" +
+                "I made something special for you.\n\n" +
+                "Something I've been wanting to say for a while...";
+
+
+            const element =
+                document.getElementById(
+                    "typingMessage"
+                );
+
+
+            typeMessage(
+                element,
+                message,
+                45,
+                function () {
+
+                    setTimeout(
+                        function () {
+
+                            goToPage(3);
+
+                        },
+                        1200
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =========================
+           TYPING
+        ========================= */
+
+        function typeMessage(
+            element,
+            text,
+            speed,
+            callback
+        ) {
+
+            element.innerHTML = "";
+
+            element.classList.add(
+                "typing"
+            );
+
+            let index = 0;
+
+
+            const interval =
+                setInterval(
+                    function () {
+
+                        element.textContent +=
+                            text.charAt(index);
+
+                        index++;
+
+
+                        if (
+                            index >=
+                            text.length
+                        ) {
+
+                            clearInterval(
+                                interval
+                            );
+
+                            element.classList.remove(
+                                "typing"
+                            );
+
+
+                            if (callback) {
+                                callback();
+                            }
+
+                        }
+
+                    },
+                    speed
+                );
+
+        }
+
+
+        /* =========================
+           NO BUTTON
+        ========================= */
+
+        function showNoButton() {
+
+            noButton.style.display =
+                "block";
+
+        }
+
+
+        function hideNoButton() {
+
+            noButton.style.display =
+                "none";
+
+        }
+
 
         function positionNoButton() {
-
-            const yesButton =
-                document.querySelector(".yes");
 
             const yesRect =
                 yesButton.getBoundingClientRect();
 
 
-            /*
-             * Put NO next to YES
-             */
-
             let x =
-                yesRect.right + 20;
+                yesRect.right + 25;
 
             let y =
                 yesRect.top;
 
 
-            /*
-             * Make sure it stays
-             * inside the screen
-             */
-
             if (
-                x + noButton.offsetWidth >
+                x +
+                noButton.offsetWidth >
                 window.innerWidth - 10
             ) {
 
@@ -642,6 +1680,20 @@
 
                 y =
                     yesRect.bottom + 15;
+
+            }
+
+
+            if (
+                y +
+                noButton.offsetHeight >
+                window.innerHeight - 10
+            ) {
+
+                y =
+                    window.innerHeight -
+                    noButton.offsetHeight -
+                    20;
 
             }
 
@@ -655,47 +1707,72 @@
         }
 
 
-        /* =================================
-           MOVE NO BUTTON
-        ================================= */
+        const noMessages = [
+            "NO 😜",
+            "Are you sure? 😂",
+            "Nice try! 😏",
+            "Nope! ❤️",
+            "You can't catch me 😂",
+            "Try again! 🥹",
+            "Just say YES! ❤️",
+            "Still NO? 😭",
+            "I know you want to say YES 😌",
+            "Okay... one last try 😂"
+        ];
+
 
         function moveNoButton() {
 
             if (
                 !document
-                    .getElementById("page2")
+                    .getElementById("page5")
                     .classList
                     .contains("active")
             ) {
-
                 return;
-
             }
 
 
-            const buttonWidth =
+            noEscapeCount++;
+
+
+            noButton.innerText =
+                noMessages[
+                Math.min(
+                    noEscapeCount,
+                    noMessages.length - 1
+                )
+                ];
+
+
+            const width =
                 noButton.offsetWidth;
 
-            const buttonHeight =
+            const height =
                 noButton.offsetHeight;
-
 
             const padding = 15;
 
 
             const maxX =
-                window.innerWidth -
-                buttonWidth -
-                padding;
+                Math.max(
+                    padding,
+                    window.innerWidth -
+                    width -
+                    padding
+                );
 
 
             const maxY =
-                window.innerHeight -
-                buttonHeight -
-                padding;
+                Math.max(
+                    padding,
+                    window.innerHeight -
+                    height -
+                    padding
+                );
 
 
-            let randomX =
+            const x =
                 padding +
                 Math.random() *
                 Math.max(
@@ -704,7 +1781,7 @@
                 );
 
 
-            let randomY =
+            const y =
                 padding +
                 Math.random() *
                 Math.max(
@@ -714,53 +1791,68 @@
 
 
             noButton.style.left =
-                randomX + "px";
+                x + "px";
 
             noButton.style.top =
-                randomY + "px";
+                y + "px";
 
 
             noButton.style.transform =
-                "scale(1.08)";
+                "scale(1.15) rotate(" +
+                (
+                    Math.random() * 20 - 10
+                ) +
+                "deg)";
 
 
-            setTimeout(function () {
+            setTimeout(
+                function () {
 
-                noButton.style.transform =
-                    "scale(1)";
+                    noButton.style.transform =
+                        "scale(1) rotate(0deg)";
 
-            }, 150);
+                },
+                180
+            );
+
+
+            const yesScale =
+                1 +
+                Math.min(
+                    noEscapeCount * .035,
+                    .35
+                );
+
+
+            yesButton.style.transform =
+                "scale(" +
+                yesScale +
+                ")";
+
+
+            createSparkles(
+                x + width / 2,
+                y + height / 2
+            );
 
         }
 
 
-        /* =================================
-           DESKTOP + MOBILE
-        ================================= */
-
-        /*
-         * pointermove works with:
-         *
-         * Desktop mouse
-         * Laptop mouse/trackpad
-         * Touch devices
-         * Stylus
-         */
+        /* =========================
+           DESKTOP NO
+        ========================= */
 
         document.addEventListener(
             "pointermove",
             function (event) {
 
-
                 if (
                     !document
-                        .getElementById("page2")
+                        .getElementById("page5")
                         .classList
                         .contains("active")
                 ) {
-
                     return;
-
                 }
 
 
@@ -778,31 +1870,26 @@
                     rect.height / 2;
 
 
-                const distanceX =
+                const dx =
                     event.clientX -
                     centerX;
 
 
-                const distanceY =
+                const dy =
                     event.clientY -
                     centerY;
 
 
                 const distance =
                     Math.sqrt(
-                        distanceX * distanceX +
-                        distanceY * distanceY
+                        dx * dx +
+                        dy * dy
                     );
 
 
-                /*
-                 * Desktop:
-                 *
-                 * Mouse gets close
-                 * -> button escapes
-                 */
-
-                if (distance < 130) {
+                if (
+                    distance < 130
+                ) {
 
                     moveNoButton();
 
@@ -812,9 +1899,9 @@
         );
 
 
-        /* =================================
-           MOBILE TOUCH
-        ================================= */
+        /* =========================
+           MOBILE NO
+        ========================= */
 
         noButton.addEventListener(
             "pointerdown",
@@ -826,11 +1913,6 @@
 
             }
         );
-
-
-        /* =================================
-           PREVENT NO CLICK
-        ================================= */
 
         noButton.addEventListener(
             "click",
@@ -844,52 +1926,43 @@
         );
 
 
-        /* =================================
-           RESIZE
-        ================================= */
+        /* =========================
+           YES
+        ========================= */
 
-        window.addEventListener(
-            "resize",
-            function () {
+        function sayYes() {
 
-                if (
-                    document
-                        .getElementById("page2")
-                        .classList
-                        .contains("active")
-                ) {
+            hideNoButton();
 
-                    positionNoButton();
+            createConfetti();
 
-                }
-
-            }
-        );
+            createMassiveHearts();
 
 
-        /* =================================
-           DATE CONFIRM
-        ================================= */
+            setTimeout(
+                function () {
 
-        function confirmDate() {
+                    goToPage(6);
 
+                },
+                1400
+            );
 
-            const date =
-                document
-                    .getElementById("dateInput")
-                    .value;
-
-
-            const time =
-                document
-                    .getElementById("timeInput")
-                    .value;
+        }
 
 
-            if (!date || !time) {
+        /* =========================
+           CHOOSE DATE
+        ========================= */
+
+        function chooseDate() {
+
+            if (
+                !dateInput.value
+            ) {
 
                 alert(
-                    "Please choose both date and time ❤️"
+                    "Please select a date ❤️"
                 );
 
                 return;
@@ -897,13 +1970,101 @@
             }
 
 
-            const dateObject =
+            const selected =
                 new Date(
-                    date + "T00:00:00"
+                    dateInput.value +
+                    "T00:00:00"
                 );
 
 
-            const formattedDate =
+            const today =
+                new Date();
+
+            today.setHours(
+                0,
+                0,
+                0,
+                0
+            );
+
+
+            if (
+                selected < today
+            ) {
+
+                alert(
+                    "Please choose a future date ❤️"
+                );
+
+                return;
+
+            }
+
+
+            goToPage(8);
+
+        }
+
+
+        /* =========================
+           CHOOSE TIME
+        ========================= */
+
+        function chooseTime() {
+
+            const value =
+                timeInput.value;
+
+
+            if (!value) {
+
+                alert(
+                    "Please choose a time ❤️"
+                );
+
+                return;
+
+            }
+
+
+            const target =
+                new Date(
+                    dateInput.value +
+                    "T" +
+                    value
+                );
+
+
+            if (
+                target.getTime() <=
+                Date.now()
+            ) {
+
+                alert(
+                    "Please choose a future date and time ❤️"
+                );
+
+                return;
+
+            }
+
+
+            countdownTarget =
+                target.getTime();
+
+
+            const dateObject =
+                new Date(
+                    dateInput.value +
+                    "T00:00:00"
+                );
+
+
+            document
+                .getElementById(
+                    "selectedDate"
+                )
+                .innerText =
                 dateObject.toLocaleDateString(
                     "en-IN",
                     {
@@ -914,34 +2075,24 @@
                 );
 
 
-            const formattedTime =
-                formatTime(time);
-
-
-            document
-                .getElementById(
-                    "selectedDate"
-                )
-                .innerText =
-                formattedDate;
-
-
             document
                 .getElementById(
                     "selectedTime"
                 )
                 .innerText =
-                formattedTime;
+                formatTime(value);
 
 
-            showPage(4);
+            createMassiveHearts();
+
+            goToPage(9);
 
         }
 
 
-        /* =================================
+        /* =========================
            TIME FORMAT
-        ================================= */
+        ========================= */
 
         function formatTime(time) {
 
@@ -950,7 +2101,9 @@
 
 
             let hour =
-                parseInt(parts[0]);
+                parseInt(
+                    parts[0]
+                );
 
 
             const minute =
@@ -967,10 +2120,10 @@
                 hour % 12;
 
 
-            if (hour === 0) {
-
+            if (
+                hour === 0
+            ) {
                 hour = 12;
-
             }
 
 
@@ -985,17 +2138,167 @@
         }
 
 
-        /* =================================
-           FLOATING HEARTS
-        ================================= */
+        /* =========================
+           COUNTDOWN
+        ========================= */
+
+        function startCountdown() {
+
+            if (
+                countdownInterval
+            ) {
+
+                clearInterval(
+                    countdownInterval
+                );
+
+            }
+
+
+            updateCountdown();
+
+
+            countdownInterval =
+                setInterval(
+                    updateCountdown,
+                    1000
+                );
+
+        }
+
+
+        function updateCountdown() {
+
+            if (
+                !countdownTarget
+            ) {
+                return;
+            }
+
+
+            let difference =
+                countdownTarget -
+                Date.now();
+
+
+            if (
+                difference <= 0
+            ) {
+
+                difference = 0;
+
+                clearInterval(
+                    countdownInterval
+                );
+
+            }
+
+
+            const days =
+                Math.floor(
+                    difference /
+                    (
+                        1000 *
+                        60 *
+                        60 *
+                        24
+                    )
+                );
+
+
+            const hours =
+                Math.floor(
+                    (
+                        difference %
+                        (
+                            1000 *
+                            60 *
+                            60 *
+                            24
+                        )
+                    ) /
+                    (
+                        1000 *
+                        60 *
+                        60
+                    )
+                );
+
+
+            const minutes =
+                Math.floor(
+                    (
+                        difference %
+                        (
+                            1000 *
+                            60 *
+                            60
+                        )
+                    ) /
+                    (
+                        1000 *
+                        60
+                    )
+                );
+
+
+            const seconds =
+                Math.floor(
+                    (
+                        difference %
+                        (
+                            1000 *
+                            60
+                        )
+                    ) /
+                    1000
+                );
+
+
+            document
+                .getElementById("days")
+                .innerText =
+                String(days)
+                    .padStart(2, "0");
+
+
+            document
+                .getElementById("hours")
+                .innerText =
+                String(hours)
+                    .padStart(2, "0");
+
+
+            document
+                .getElementById("minutes")
+                .innerText =
+                String(minutes)
+                    .padStart(2, "0");
+
+
+            document
+                .getElementById("seconds")
+                .innerText =
+                String(seconds)
+                    .padStart(2, "0");
+
+        }
+
+
+        /* =========================
+           HEARTS
+        ========================= */
 
         function createHeart() {
 
             const heart =
-                document.createElement("div");
+                document.createElement(
+                    "div"
+                );
 
 
-            heart.classList.add("heart");
+            heart.className =
+                "heart";
 
 
             const hearts = [
@@ -1004,11 +2307,12 @@
                 "💖",
                 "💗",
                 "💓",
-                "💘"
+                "💘",
+                "💝"
             ];
 
 
-            heart.innerHTML =
+            heart.innerText =
                 hearts[
                 Math.floor(
                     Math.random() *
@@ -1022,16 +2326,20 @@
                 "vw";
 
 
-            heart.style.animationDuration =
-                4 +
-                Math.random() * 4 +
-                "s";
-
-
             heart.style.fontSize =
-                15 +
-                Math.random() * 25 +
+                (
+                    15 +
+                    Math.random() * 30
+                ) +
                 "px";
+
+
+            heart.style.animationDuration =
+                (
+                    4 +
+                    Math.random() * 5
+                ) +
+                "s";
 
 
             document.body.appendChild(
@@ -1041,11 +2349,9 @@
 
             setTimeout(
                 function () {
-
                     heart.remove();
-
                 },
-                8000
+                10000
             );
 
         }
@@ -1056,6 +2362,506 @@
             500
         );
 
+
+        function createMassiveHearts() {
+
+            for (
+                let i = 0;
+                i < 40;
+                i++
+            ) {
+
+                setTimeout(
+                    createHeart,
+                    i * 45
+                );
+
+            }
+
+        }
+
+
+        /* =========================
+           SPARKLES
+        ========================= */
+
+        function createSparkles(
+            x,
+            y
+        ) {
+
+            const symbols = [
+                "✨",
+                "💖",
+                "💕",
+                "⭐"
+            ];
+
+
+            for (
+                let i = 0;
+                i < 7;
+                i++
+            ) {
+
+                const sparkle =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                sparkle.className =
+                    "sparkle";
+
+
+                sparkle.innerText =
+                    symbols[
+                    Math.floor(
+                        Math.random() *
+                        symbols.length
+                    )
+                    ];
+
+
+                sparkle.style.left =
+                    x + "px";
+
+
+                sparkle.style.top =
+                    y + "px";
+
+
+                sparkle.style.setProperty(
+                    "--x",
+                    (
+                        Math.random() * 140 - 70
+                    ) + "px"
+                );
+
+
+                sparkle.style.setProperty(
+                    "--y",
+                    (
+                        Math.random() * 140 - 70
+                    ) + "px"
+                );
+
+
+                document.body.appendChild(
+                    sparkle
+                );
+
+
+                setTimeout(
+                    function () {
+                        sparkle.remove();
+                    },
+                    900
+                );
+
+            }
+
+        }
+
+
+        /* =========================
+           CONFETTI
+        ========================= */
+
+        function createConfetti() {
+
+            const canvas =
+                document.getElementById(
+                    "confettiCanvas"
+                );
+
+
+            const ctx =
+                canvas.getContext(
+                    "2d"
+                );
+
+
+            canvas.width =
+                window.innerWidth;
+
+            canvas.height =
+                window.innerHeight;
+
+
+            canvas.style.display =
+                "block";
+
+
+            const pieces = [];
+
+
+            const symbols = [
+                "❤️",
+                "💕",
+                "💖",
+                "✨",
+                "🎉",
+                "💗"
+            ];
+
+
+            for (
+                let i = 0;
+                i < 120;
+                i++
+            ) {
+
+                pieces.push({
+
+                    x:
+                        Math.random() *
+                        canvas.width,
+
+                    y:
+                        -Math.random() *
+                        canvas.height,
+
+                    size:
+                        12 +
+                        Math.random() *
+                        18,
+
+                    speed:
+                        2 +
+                        Math.random() *
+                        5,
+
+                    rotation:
+                        Math.random() *
+                        Math.PI *
+                        2,
+
+                    rotationSpeed:
+                        (
+                            Math.random() - .5
+                        ) * .2,
+
+                    symbol:
+                        symbols[
+                        Math.floor(
+                            Math.random() *
+                            symbols.length
+                        )
+                        ]
+
+                });
+
+            }
+
+
+            function animate() {
+
+                ctx.clearRect(
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+
+
+                pieces.forEach(
+                    function (piece) {
+
+                        piece.y +=
+                            piece.speed;
+
+
+                        piece.rotation +=
+                            piece.rotationSpeed;
+
+
+                        ctx.save();
+
+
+                        ctx.translate(
+                            piece.x,
+                            piece.y
+                        );
+
+
+                        ctx.rotate(
+                            piece.rotation
+                        );
+
+
+                        ctx.font =
+                            piece.size +
+                            "px Arial";
+
+
+                        ctx.fillText(
+                            piece.symbol,
+                            0,
+                            0
+                        );
+
+
+                        ctx.restore();
+
+                    }
+                );
+
+
+                if (
+                    pieces.some(
+                        function (piece) {
+
+                            return (
+                                piece.y <
+                                canvas.height +
+                                50
+                            );
+
+                        }
+                    )
+                ) {
+
+                    requestAnimationFrame(
+                        animate
+                    );
+
+                } else {
+
+                    canvas.style.display =
+                        "none";
+
+                }
+
+            }
+
+
+            animate();
+
+        }
+
+
+        /* =========================
+           MUSIC
+        ========================= */
+
+        function toggleMusic() {
+
+            if (!audioContext) {
+
+                audioContext =
+                    new (
+                        window.AudioContext ||
+                        window.webkitAudioContext
+                    )();
+
+            }
+
+
+            if (
+                musicPlaying
+            ) {
+
+                musicPlaying =
+                    false;
+
+
+                if (musicTimer) {
+
+                    clearTimeout(
+                        musicTimer
+                    );
+
+                }
+
+
+                document
+                    .getElementById(
+                        "musicButton"
+                    )
+                    .innerText =
+                    "🎵 Music";
+
+
+                return;
+
+            }
+
+
+            musicPlaying =
+                true;
+
+
+            document
+                .getElementById(
+                    "musicButton"
+                )
+                .innerText =
+                "🔇 Music On";
+
+
+            playMelody();
+
+        }
+
+
+        function playTone(
+            frequency,
+            duration,
+            startTime,
+            volume
+        ) {
+
+            const oscillator =
+                audioContext
+                    .createOscillator();
+
+
+            const gain =
+                audioContext
+                    .createGain();
+
+
+            oscillator.type =
+                "sine";
+
+
+            oscillator.frequency.value =
+                frequency;
+
+
+            gain.gain.setValueAtTime(
+                0,
+                startTime
+            );
+
+
+            gain.gain.linearRampToValueAtTime(
+                volume,
+                startTime + .03
+            );
+
+
+            gain.gain.linearRampToValueAtTime(
+                0,
+                startTime + duration
+            );
+
+
+            oscillator.connect(gain);
+
+            gain.connect(
+                audioContext.destination
+            );
+
+
+            oscillator.start(
+                startTime
+            );
+
+
+            oscillator.stop(
+                startTime + duration
+            );
+
+        }
+
+
+        function playMelody() {
+
+            if (!musicPlaying) {
+                return;
+            }
+
+
+            const now =
+                audioContext.currentTime;
+
+
+            const melody = [
+                261.63,
+                329.63,
+                392.00,
+                329.63,
+                293.66,
+                349.23,
+                440.00,
+                349.23,
+                261.63,
+                329.63,
+                392.00,
+                523.25
+            ];
+
+
+            melody.forEach(
+                function (
+                    note,
+                    index
+                ) {
+
+                    playTone(
+                        note,
+                        .45,
+                        now +
+                        index * .5,
+                        .055
+                    );
+
+                }
+            );
+
+
+            musicTimer =
+                setTimeout(
+                    playMelody,
+                    melody.length * 500
+                );
+
+        }
+
+
+        /* =========================
+           RESIZE
+        ========================= */
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                const canvas =
+                    document.getElementById(
+                        "confettiCanvas"
+                    );
+
+
+                canvas.width =
+                    window.innerWidth;
+
+                canvas.height =
+                    window.innerHeight;
+
+
+                if (
+                    document
+                        .getElementById("page5")
+                        .classList
+                        .contains("active")
+                ) {
+
+                    positionNoButton();
+
+                }
+
+            }
+        );
+
+
+        /* =========================
+           INITIALIZE
+        ========================= */
+
+        renderCalendar();
 
     </script>
 
