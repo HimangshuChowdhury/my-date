@@ -2,7 +2,9 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Welcome to My World ❤️</title>
@@ -14,138 +16,327 @@
             box-sizing: border-box;
         }
 
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            min-height: 100vh;
             overflow: hidden;
-            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            background: linear-gradient(135deg,
+                    #ff758c,
+                    #ff7eb3,
+                    #ff9a9e);
             color: white;
         }
 
+
+        /* =========================
+   PAGES
+========================= */
+
         .page {
-            position: absolute;
+            position: fixed;
+            inset: 0;
+
             width: 100%;
             height: 100vh;
+
             display: flex;
             justify-content: center;
             align-items: center;
+
             text-align: center;
-            transition: 0.6s ease;
+
             opacity: 0;
+            visibility: hidden;
             pointer-events: none;
+
             transform: scale(0.9);
+
+            transition:
+                opacity 0.6s ease,
+                transform 0.6s ease,
+                visibility 0.6s;
         }
 
         .page.active {
             opacity: 1;
+            visibility: visible;
             pointer-events: auto;
+
             transform: scale(1);
         }
 
+
+        /* =========================
+   CONTAINER
+========================= */
+
         .container {
             width: 90%;
-            max-width: 600px;
+            max-width: 700px;
         }
 
+
+        /* =========================
+   TEXT
+========================= */
+
         h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-size: 50px;
+            margin-bottom: 25px;
+
+            text-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.2);
         }
 
         h2 {
-            font-size: 35px;
-            margin-bottom: 35px;
+            font-size: 36px;
+            margin-bottom: 25px;
+
+            text-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.2);
         }
 
         p {
             font-size: 20px;
-            margin-bottom: 30px;
+            line-height: 1.6;
+            margin-bottom: 25px;
         }
+
+
+        /* =========================
+   BUTTONS
+========================= */
 
         button {
             border: none;
+
             padding: 15px 35px;
-            border-radius: 30px;
+
+            border-radius: 50px;
+
             font-size: 18px;
             font-weight: bold;
+
             cursor: pointer;
+
             margin: 10px;
-            transition: 0.3s;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
         }
+
+        button:hover {
+            transform: scale(1.08);
+        }
+
+
+        /* =========================
+   GET IN
+========================= */
 
         .get-in {
             background: white;
             color: #ff4f81;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.2);
         }
 
-        .get-in:hover {
-            transform: scale(1.1);
-        }
+
+        /* =========================
+   YES
+========================= */
 
         .yes {
             background: #2ecc71;
             color: white;
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.2);
         }
 
-        .yes:hover {
-            transform: scale(1.1);
-        }
+
+        /* =========================
+   NO
+========================= */
 
         .no {
             background: #e74c3c;
             color: white;
+
             position: fixed;
-            transition: left 0.15s ease, top 0.15s ease;
+
+            display: none;
+
+            z-index: 9999;
+
+            margin: 0;
+
+            touch-action: none;
+
+            user-select: none;
+            -webkit-user-select: none;
+
+            transition:
+                left 0.15s ease,
+                top 0.15s ease,
+                transform 0.15s ease;
         }
 
+
+        /* =========================
+   DATE BOX
+========================= */
+
         .date-box {
-            background: rgba(255, 255, 255, 0.18);
-            padding: 35px;
-            border-radius: 25px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+
+            background:
+                rgba(255, 255, 255, 0.18);
+
+            padding: 40px 30px;
+
+            border-radius: 30px;
+
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.3);
+
+            box-shadow:
+                0 15px 50px rgba(0, 0, 0, 0.2);
         }
+
+
+        /* =========================
+   INPUTS
+========================= */
 
         input {
             display: block;
+
             width: 100%;
-            padding: 15px;
+
+            padding: 16px;
+
             margin: 15px 0;
+
             border: none;
-            border-radius: 12px;
+
+            border-radius: 15px;
+
             font-size: 17px;
+
+            background: white;
+
+            color: #444;
+
+            outline: none;
         }
+
+        input:focus {
+            box-shadow:
+                0 0 0 3px rgba(255, 255, 255, 0.4);
+        }
+
+
+        /* =========================
+   OK
+========================= */
 
         .ok {
             background: white;
             color: #ff4f81;
+
+            margin-top: 15px;
         }
 
+
+        /* =========================
+   FINAL MESSAGE
+========================= */
+
         .final-message {
-            font-size: 28px;
-            line-height: 1.6;
+            font-size: 26px;
+            line-height: 1.7;
         }
+
+        .final-message strong {
+            font-size: 30px;
+
+            text-shadow:
+                0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+
+        /* =========================
+   HEARTS
+========================= */
 
         .heart {
             position: fixed;
-            bottom: -50px;
-            font-size: 25px;
-            animation: float 6s linear infinite;
+
+            bottom: -60px;
+
             pointer-events: none;
+
+            z-index: 1;
+
+            animation:
+                floatHeart 6s linear forwards;
         }
 
-        @keyframes float {
+        @keyframes floatHeart {
+
             0% {
-                transform: translateY(0) rotate(0deg);
+                transform:
+                    translateY(0) rotate(0deg);
+
                 opacity: 1;
             }
 
             100% {
-                transform: translateY(-110vh) rotate(360deg);
+                transform:
+                    translateY(-110vh) rotate(360deg);
+
                 opacity: 0;
             }
         }
+
+
+        /* =========================
+   GLOW
+========================= */
+
+        .glow {
+            animation:
+                glowAnimation 2s infinite alternate;
+        }
+
+        @keyframes glowAnimation {
+
+            from {
+                text-shadow:
+                    0 0 10px rgba(255, 255, 255, 0.4);
+            }
+
+            to {
+                text-shadow:
+                    0 0 30px rgba(255, 255, 255, 0.9);
+            }
+        }
+
+
+        /* =========================
+   MOBILE
+========================= */
 
         @media (max-width: 600px) {
 
@@ -157,25 +348,71 @@
                 font-size: 28px;
             }
 
+            p {
+                font-size: 17px;
+            }
+
+            button {
+                padding: 14px 28px;
+                font-size: 16px;
+            }
+
+            .date-box {
+                padding: 30px 20px;
+                border-radius: 25px;
+            }
+
             .final-message {
-                font-size: 22px;
+                font-size: 21px;
+            }
+
+            .final-message strong {
+                font-size: 24px;
+            }
+        }
+
+
+        /* =========================
+   SMALL PHONES
+========================= */
+
+        @media (max-width: 380px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .container {
+                width: 92%;
             }
         }
     </style>
+
 </head>
+
 
 <body>
 
-    <!-- PAGE 1 -->
+
+    <!-- =================================
+     PAGE 1
+================================= -->
 
     <section id="page1" class="page active">
 
         <div class="container">
 
-            <h1>💕 Welcome to My World 💕</h1>
+            <h1 class="glow">
+                💕 Welcome to My World 💕
+            </h1>
 
             <p>
-                There is something I want to ask you...
+                There is something special
+                I want to ask you...
             </p>
 
             <button class="get-in" onclick="showPage(2)">
@@ -187,7 +424,10 @@
     </section>
 
 
-    <!-- PAGE 2 -->
+
+    <!-- =================================
+     PAGE 2
+================================= -->
 
     <section id="page2" class="page">
 
@@ -205,16 +445,22 @@
                 YES ❤️
             </button>
 
-            <button id="noButton" class="no">
-                NO 😜
-            </button>
-
         </div>
 
     </section>
 
 
-    <!-- PAGE 3 -->
+    <!-- NO BUTTON -->
+
+    <button id="noButton" class="no">
+        NO 😜
+    </button>
+
+
+
+    <!-- =================================
+     PAGE 3
+================================= -->
 
     <section id="page3" class="page">
 
@@ -227,7 +473,8 @@
                 </h2>
 
                 <p>
-                    Pick a date and time for our meeting ❤️
+                    Pick a date and time
+                    for our meeting ❤️
                 </p>
 
                 <input type="date" id="dateInput">
@@ -245,7 +492,10 @@
     </section>
 
 
-    <!-- PAGE 4 -->
+
+    <!-- =================================
+     PAGE 4
+================================= -->
 
     <section id="page4" class="page">
 
@@ -258,25 +508,34 @@
                 </h1>
 
                 <p class="final-message">
-                    Thank you for not rejecting my approach. 🥹❤️
-                    <br><br>
 
-                    We will meet on
+                    Thank you for not rejecting
+                    my approach. 🥹❤️
+
+                    <br>
                     <br>
 
-                    <strong id="selectedDate"></strong>
+                    We will meet on
+
+                    <br>
+
+                    <strong id="selectedDate">
+                    </strong>
 
                     <br>
 
                     at
 
-                    <strong id="selectedTime"></strong>
+                    <strong id="selectedTime">
+                    </strong>
 
                     ❤️
+
                 </p>
 
                 <p>
-                    I'm really looking forward to it! 🥰
+                    I'm really looking forward
+                    to it! 🥰
                 </p>
 
             </div>
@@ -286,170 +545,516 @@
     </section>
 
 
+
     <script>
 
-        let noButton = document.getElementById("noButton");
+
+        /* =================================
+           NO BUTTON
+        ================================= */
+
+        const noButton =
+            document.getElementById("noButton");
 
 
-        // PAGE SWITCHING
+        /* =================================
+           PAGE SWITCH
+        ================================= */
 
         function showPage(pageNumber) {
 
-            document.querySelectorAll(".page").forEach(function (page) {
-                page.classList.remove("active");
-            });
+            document
+                .querySelectorAll(".page")
+                .forEach(function (page) {
 
-            document.getElementById("page" + pageNumber)
+                    page.classList.remove("active");
+
+                });
+
+
+            document
+                .getElementById(
+                    "page" + pageNumber
+                )
                 .classList.add("active");
+
+
+            /*
+             * NO BUTTON ONLY EXISTS
+             * ON PAGE 2
+             */
+
+            if (pageNumber === 2) {
+
+                noButton.style.display = "block";
+
+                setTimeout(function () {
+
+                    positionNoButton();
+
+                }, 100);
+
+            } else {
+
+                noButton.style.display = "none";
+
+            }
 
         }
 
 
-        // MOVING NO BUTTON
+        /* =================================
+           INITIAL POSITION
+        ================================= */
+
+        function positionNoButton() {
+
+            const yesButton =
+                document.querySelector(".yes");
+
+            const yesRect =
+                yesButton.getBoundingClientRect();
+
+
+            /*
+             * Put NO next to YES
+             */
+
+            let x =
+                yesRect.right + 20;
+
+            let y =
+                yesRect.top;
+
+
+            /*
+             * Make sure it stays
+             * inside the screen
+             */
+
+            if (
+                x + noButton.offsetWidth >
+                window.innerWidth - 10
+            ) {
+
+                x =
+                    yesRect.left;
+
+                y =
+                    yesRect.bottom + 15;
+
+            }
+
+
+            noButton.style.left =
+                x + "px";
+
+            noButton.style.top =
+                y + "px";
+
+        }
+
+
+        /* =================================
+           MOVE NO BUTTON
+        ================================= */
 
         function moveNoButton() {
 
-            let buttonWidth = noButton.offsetWidth;
-            let buttonHeight = noButton.offsetHeight;
+            if (
+                !document
+                    .getElementById("page2")
+                    .classList
+                    .contains("active")
+            ) {
 
-            let maxX = window.innerWidth - buttonWidth - 20;
-            let maxY = window.innerHeight - buttonHeight - 20;
+                return;
 
-            let randomX = Math.random() * maxX;
-            let randomY = Math.random() * maxY;
+            }
 
-            noButton.style.left = randomX + "px";
-            noButton.style.top = randomY + "px";
+
+            const buttonWidth =
+                noButton.offsetWidth;
+
+            const buttonHeight =
+                noButton.offsetHeight;
+
+
+            const padding = 15;
+
+
+            const maxX =
+                window.innerWidth -
+                buttonWidth -
+                padding;
+
+
+            const maxY =
+                window.innerHeight -
+                buttonHeight -
+                padding;
+
+
+            let randomX =
+                padding +
+                Math.random() *
+                Math.max(
+                    1,
+                    maxX - padding
+                );
+
+
+            let randomY =
+                padding +
+                Math.random() *
+                Math.max(
+                    1,
+                    maxY - padding
+                );
+
+
+            noButton.style.left =
+                randomX + "px";
+
+            noButton.style.top =
+                randomY + "px";
+
+
+            noButton.style.transform =
+                "scale(1.08)";
+
+
+            setTimeout(function () {
+
+                noButton.style.transform =
+                    "scale(1)";
+
+            }, 150);
+
         }
 
 
-        // Move when mouse gets close
+        /* =================================
+           DESKTOP + MOBILE
+        ================================= */
 
-        document.addEventListener("mousemove", function (event) {
+        /*
+         * pointermove works with:
+         *
+         * Desktop mouse
+         * Laptop mouse/trackpad
+         * Touch devices
+         * Stylus
+         */
 
-            if (!document.getElementById("page2").classList.contains("active")) {
-                return;
+        document.addEventListener(
+            "pointermove",
+            function (event) {
+
+
+                if (
+                    !document
+                        .getElementById("page2")
+                        .classList
+                        .contains("active")
+                ) {
+
+                    return;
+
+                }
+
+
+                const rect =
+                    noButton.getBoundingClientRect();
+
+
+                const centerX =
+                    rect.left +
+                    rect.width / 2;
+
+
+                const centerY =
+                    rect.top +
+                    rect.height / 2;
+
+
+                const distanceX =
+                    event.clientX -
+                    centerX;
+
+
+                const distanceY =
+                    event.clientY -
+                    centerY;
+
+
+                const distance =
+                    Math.sqrt(
+                        distanceX * distanceX +
+                        distanceY * distanceY
+                    );
+
+
+                /*
+                 * Desktop:
+                 *
+                 * Mouse gets close
+                 * -> button escapes
+                 */
+
+                if (distance < 130) {
+
+                    moveNoButton();
+
+                }
+
             }
+        );
 
-            let rect = noButton.getBoundingClientRect();
 
-            let buttonCenterX = rect.left + rect.width / 2;
-            let buttonCenterY = rect.top + rect.height / 2;
+        /* =================================
+           MOBILE TOUCH
+        ================================= */
 
-            let distanceX = event.clientX - buttonCenterX;
-            let distanceY = event.clientY - buttonCenterY;
+        noButton.addEventListener(
+            "pointerdown",
+            function (event) {
 
-            let distance = Math.sqrt(
-                distanceX * distanceX +
-                distanceY * distanceY
-            );
+                event.preventDefault();
 
-            if (distance < 120) {
                 moveNoButton();
+
             }
-
-        });
-
-
-        // ALSO MOVE WHEN TOUCHING ON MOBILE
-
-        noButton.addEventListener("touchstart", function (event) {
-
-            event.preventDefault();
-
-            moveNoButton();
-
-        });
+        );
 
 
-        // CONFIRM DATE
+        /* =================================
+           PREVENT NO CLICK
+        ================================= */
+
+        noButton.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+                moveNoButton();
+
+            }
+        );
+
+
+        /* =================================
+           RESIZE
+        ================================= */
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    document
+                        .getElementById("page2")
+                        .classList
+                        .contains("active")
+                ) {
+
+                    positionNoButton();
+
+                }
+
+            }
+        );
+
+
+        /* =================================
+           DATE CONFIRM
+        ================================= */
 
         function confirmDate() {
 
-            let date = document.getElementById("dateInput").value;
-            let time = document.getElementById("timeInput").value;
+
+            const date =
+                document
+                    .getElementById("dateInput")
+                    .value;
+
+
+            const time =
+                document
+                    .getElementById("timeInput")
+                    .value;
+
 
             if (!date || !time) {
 
-                alert("Please choose both date and time ❤️");
+                alert(
+                    "Please choose both date and time ❤️"
+                );
 
                 return;
+
             }
 
-            let dateObject = new Date(date + "T00:00:00");
 
-            let formattedDate = dateObject.toLocaleDateString(
-                "en-IN",
-                {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric"
-                }
-            );
+            const dateObject =
+                new Date(
+                    date + "T00:00:00"
+                );
 
-            let formattedTime = formatTime(time);
 
-            document.getElementById("selectedDate").innerText =
+            const formattedDate =
+                dateObject.toLocaleDateString(
+                    "en-IN",
+                    {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric"
+                    }
+                );
+
+
+            const formattedTime =
+                formatTime(time);
+
+
+            document
+                .getElementById(
+                    "selectedDate"
+                )
+                .innerText =
                 formattedDate;
 
-            document.getElementById("selectedTime").innerText =
+
+            document
+                .getElementById(
+                    "selectedTime"
+                )
+                .innerText =
                 formattedTime;
+
 
             showPage(4);
 
         }
 
 
-        // FORMAT TIME
+        /* =================================
+           TIME FORMAT
+        ================================= */
 
         function formatTime(time) {
 
-            let parts = time.split(":");
+            const parts =
+                time.split(":");
 
-            let hour = parseInt(parts[0]);
-            let minute = parts[1];
 
-            let ampm = hour >= 12 ? "PM" : "AM";
+            let hour =
+                parseInt(parts[0]);
 
-            hour = hour % 12;
 
-            hour = hour ? hour : 12;
+            const minute =
+                parts[1];
 
-            return hour + ":" + minute + " " + ampm;
+
+            const ampm =
+                hour >= 12
+                    ? "PM"
+                    : "AM";
+
+
+            hour =
+                hour % 12;
+
+
+            if (hour === 0) {
+
+                hour = 12;
+
+            }
+
+
+            return (
+                hour +
+                ":" +
+                minute +
+                " " +
+                ampm
+            );
 
         }
 
 
-        // FLOATING HEARTS
+        /* =================================
+           FLOATING HEARTS
+        ================================= */
 
         function createHeart() {
 
-            let heart = document.createElement("div");
+            const heart =
+                document.createElement("div");
+
 
             heart.classList.add("heart");
 
-            heart.innerHTML = Math.random() > 0.5
-                ? "❤️"
-                : "💕";
+
+            const hearts = [
+                "❤️",
+                "💕",
+                "💖",
+                "💗",
+                "💓",
+                "💘"
+            ];
+
+
+            heart.innerHTML =
+                hearts[
+                Math.floor(
+                    Math.random() *
+                    hearts.length
+                )
+                ];
+
 
             heart.style.left =
-                Math.random() * 100 + "vw";
+                Math.random() * 100 +
+                "vw";
+
 
             heart.style.animationDuration =
-                (4 + Math.random() * 4) + "s";
+                4 +
+                Math.random() * 4 +
+                "s";
+
 
             heart.style.fontSize =
-                (15 + Math.random() * 25) + "px";
+                15 +
+                Math.random() * 25 +
+                "px";
 
-            document.body.appendChild(heart);
 
-            setTimeout(function () {
-                heart.remove();
-            }, 8000);
+            document.body.appendChild(
+                heart
+            );
+
+
+            setTimeout(
+                function () {
+
+                    heart.remove();
+
+                },
+                8000
+            );
 
         }
 
-        setInterval(createHeart, 500);
+
+        setInterval(
+            createHeart,
+            500
+        );
 
 
     </script>
