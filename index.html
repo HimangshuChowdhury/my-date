@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome to My World ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: 0.6s ease;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.9);
+        }
+
+        .page.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-size: 35px;
+            margin-bottom: 35px;
+        }
+
+        p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        .get-in {
+            background: white;
+            color: #ff4f81;
+        }
+
+        .get-in:hover {
+            transform: scale(1.1);
+        }
+
+        .yes {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .yes:hover {
+            transform: scale(1.1);
+        }
+
+        .no {
+            background: #e74c3c;
+            color: white;
+            position: fixed;
+            transition: left 0.15s ease, top 0.15s ease;
+        }
+
+        .date-box {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 35px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+        }
+
+        .ok {
+            background: white;
+            color: #ff4f81;
+        }
+
+        .final-message {
+            font-size: 28px;
+            line-height: 1.6;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -50px;
+            font-size: 25px;
+            animation: float 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            h1 {
+                font-size: 38px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .final-message {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE 1 -->
+
+    <section id="page1" class="page active">
+
+        <div class="container">
+
+            <h1>💕 Welcome to My World 💕</h1>
+
+            <p>
+                There is something I want to ask you...
+            </p>
+
+            <button class="get-in" onclick="showPage(2)">
+                Get In ❤️
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 2 -->
+
+    <section id="page2" class="page">
+
+        <div class="container">
+
+            <h2>
+                ❤️ Will you go for a date with me?
+            </h2>
+
+            <p>
+                Think carefully... 😌
+            </p>
+
+            <button class="yes" onclick="showPage(3)">
+                YES ❤️
+            </button>
+
+            <button id="noButton" class="no">
+                NO 😜
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 3 -->
+
+    <section id="page3" class="page">
+
+        <div class="container">
+
+            <div class="date-box">
+
+                <h2>
+                    📅 Choose Our Date
+                </h2>
+
+                <p>
+                    Pick a date and time for our meeting ❤️
+                </p>
+
+                <input type="date" id="dateInput">
+
+                <input type="time" id="timeInput">
+
+                <button class="ok" onclick="confirmDate()">
+                    OK ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 4 -->
+
+    <section id="page4" class="page">
+
+        <div class="container">
+
+            <div class="date-box">
+
+                <h1>
+                    Thank You ❤️
+                </h1>
+
+                <p class="final-message">
+                    Thank you for not rejecting my approach. 🥹❤️
+                    <br><br>
+
+                    We will meet on
+                    <br>
+
+                    <strong id="selectedDate"></strong>
+
+                    <br>
+
+                    at
+
+                    <strong id="selectedTime"></strong>
+
+                    ❤️
+                </p>
+
+                <p>
+                    I'm really looking forward to it! 🥰
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        let noButton = document.getElementById("noButton");
+
+
+        // PAGE SWITCHING
+
+        function showPage(pageNumber) {
+
+            document.querySelectorAll(".page").forEach(function (page) {
+                page.classList.remove("active");
+            });
+
+            document.getElementById("page" + pageNumber)
+                .classList.add("active");
+
+        }
+
+
+        // MOVING NO BUTTON
+
+        function moveNoButton() {
+
+            let buttonWidth = noButton.offsetWidth;
+            let buttonHeight = noButton.offsetHeight;
+
+            let maxX = window.innerWidth - buttonWidth - 20;
+            let maxY = window.innerHeight - buttonHeight - 20;
+
+            let randomX = Math.random() * maxX;
+            let randomY = Math.random() * maxY;
+
+            noButton.style.left = randomX + "px";
+            noButton.style.top = randomY + "px";
+        }
+
+
+        // Move when mouse gets close
+
+        document.addEventListener("mousemove", function (event) {
+
+            if (!document.getElementById("page2").classList.contains("active")) {
+                return;
+            }
+
+            let rect = noButton.getBoundingClientRect();
+
+            let buttonCenterX = rect.left + rect.width / 2;
+            let buttonCenterY = rect.top + rect.height / 2;
+
+            let distanceX = event.clientX - buttonCenterX;
+            let distanceY = event.clientY - buttonCenterY;
+
+            let distance = Math.sqrt(
+                distanceX * distanceX +
+                distanceY * distanceY
+            );
+
+            if (distance < 120) {
+                moveNoButton();
+            }
+
+        });
+
+
+        // ALSO MOVE WHEN TOUCHING ON MOBILE
+
+        noButton.addEventListener("touchstart", function (event) {
+
+            event.preventDefault();
+
+            moveNoButton();
+
+        });
+
+
+        // CONFIRM DATE
+
+        function confirmDate() {
+
+            let date = document.getElementById("dateInput").value;
+            let time = document.getElementById("timeInput").value;
+
+            if (!date || !time) {
+
+                alert("Please choose both date and time ❤️");
+
+                return;
+            }
+
+            let dateObject = new Date(date + "T00:00:00");
+
+            let formattedDate = dateObject.toLocaleDateString(
+                "en-IN",
+                {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }
+            );
+
+            let formattedTime = formatTime(time);
+
+            document.getElementById("selectedDate").innerText =
+                formattedDate;
+
+            document.getElementById("selectedTime").innerText =
+                formattedTime;
+
+            showPage(4);
+
+        }
+
+
+        // FORMAT TIME
+
+        function formatTime(time) {
+
+            let parts = time.split(":");
+
+            let hour = parseInt(parts[0]);
+            let minute = parts[1];
+
+            let ampm = hour >= 12 ? "PM" : "AM";
+
+            hour = hour % 12;
+
+            hour = hour ? hour : 12;
+
+            return hour + ":" + minute + " " + ampm;
+
+        }
+
+
+        // FLOATING HEARTS
+
+        function createHeart() {
+
+            let heart = document.createElement("div");
+
+            heart.classList.add("heart");
+
+            heart.innerHTML = Math.random() > 0.5
+                ? "❤️"
+                : "💕";
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.animationDuration =
+                (4 + Math.random() * 4) + "s";
+
+            heart.style.fontSize =
+                (15 + Math.random() * 25) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(function () {
+                heart.remove();
+            }, 8000);
+
+        }
+
+        setInterval(createHeart, 500);
+
+
+    </script>
+
+</body>
+
+</html>
